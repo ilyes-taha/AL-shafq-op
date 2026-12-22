@@ -103,7 +103,7 @@ export default function FeaturedCollections() {
         <div className="grid grid-cols-4 items-start gap-gutter-lg md:grid-cols-8 lg:grid-cols-12 lg:gap-gutter-xl">
           <CollectionCard item={ties} className={ties.span} />
 
-          <div className="col-span-4 grid grid-cols-1 items-start gap-gutter-lg sm:grid-cols-2 md:col-span-4 lg:col-span-7 lg:gap-gutter-xl">
+          <div className="col-span-4 grid grid-cols-2 items-start gap-gutter-lg sm:grid-cols-2 md:col-span-4 lg:col-span-7 lg:gap-gutter-xl">
             {stacked.map((item) => (
               <CollectionCard key={item.to} item={item} />
             ))}
