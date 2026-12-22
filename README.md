@@ -1,80 +1,123 @@
 # SHAFAQ — شفق
+### Before the Lights Fade
 
-**Before the Lights Fade** — an editorial brand showcase and product catalogue for SHAFAQ: vintage-inspired neckties, contrast-stitched denim jackets and tailored denim pants.
+An editorial brand showcase and product catalogue for **SHAFAQ**, featuring vintage-inspired neckties, contrast-stitched denim jackets, and tailored denim pants.
 
-Built with **React + Vite + Tailwind CSS + GSAP/ScrollTrigger** (JavaScript / JSX only). This is a brand site, not a shop: there is no cart, checkout, payment or purchase flow.
+Built with **React + Vite + Tailwind CSS + GSAP/ScrollTrigger** (JavaScript / JSX only).
+
+> This is a brand website, not an online shop. There is no cart, checkout, payment, or purchase flow.
 
 ---
 
-## Quick start
+## 1. Quick Start
 
 ```bash
 npm install
-npm run dev       # local dev server → http://localhost:5173
-npm run build     # production build → dist/
-npm run preview   # preview the production build
+npm run dev
+```
+
+Local development server: `http://localhost:5173`
+
+Other commands:
+
+```bash
+npm run build    # Production build → dist/
+npm run preview  # Preview production build
 ```
 
 ---
 
-## Pages
+## 2. Pages & Routes
 
-| Route             | Page            | Notes                                                                 |
-| ----------------- | --------------- | --------------------------------------------------------------------- |
-| `/`               | Home            | Recreated section-for-section from the supplied `code.html` reference. |
-| `/collections`    | Collections     | Category filtering (All / Ties / Denim Jackets / Denim Pants), deep-linkable via `#ties`, `#jackets`, `#pants`. |
-| `/about`          | About           | Brand monograph in the same editorial system.                          |
-| `/privacy-policy` | Privacy Policy  | Linked from the footer.                                                |
-| `*`               | Not found       | Small editorial 404 page.                                              |
+| Route | Page | Description |
+|---|---|---|
+| `/` | Home | Recreated section-by-section from the supplied `code.html` reference. |
+| `/collections` | Collections | Product catalogue with category filtering. |
+| `/about` | About | Brand monograph using the same editorial design system. |
+| `/privacy-policy` | Privacy Policy | Privacy information linked from the footer. |
+| `*` | Not Found | Minimal editorial 404 page. |
 
-### Home fidelity
+### Collections filtering
 
-The Home page reproduces the exported Stitch design: same design tokens (colours, type scale, spacing, radii), same section order and content, same 12-column grids, and the closing signature band placed **after** the footer exactly as in the export. Layout was measured against the reference at desktop (1440px) and mobile (390px) and matches section-for-section.
+Available categories:
 
-Only `code.html` (Home) was included in the supplied reference, so Collections, About and Privacy Policy were designed in the same visual language using the same tokens and components.
+- All
+- Ties
+- Denim Jackets
+- Denim Pants
+
+Filters are deep-linkable through URL hashes:
+
+- `/collections#ties`
+- `/collections#jackets`
+- `/collections#pants`
+
+### Home page fidelity
+
+The Home page reproduces the exported Stitch design:
+
+- Same design tokens (colours, typography, spacing, and radii).
+- Same section order and content.
+- Same 12-column grids.
+- Closing signature band positioned after the footer, matching the original export.
+
+The layout was measured against the reference at:
+
+- Desktop: 1440px
+- Mobile: 390px
+
+Only `code.html` (Home) was included in the supplied reference. Collections, About, and Privacy Policy were designed using the same visual language, tokens, and components.
 
 ---
 
-## Project structure
+## 3. Project Structure
 
 ```text
 shafaq/
 ├── public/
 │   ├── favicon.png
 │   ├── apple-touch-icon.png
-│   ├── fonts/                     # Maname (self-hosted, latin + latin-ext)
+│   ├── fonts/                  # Maname (Latin + Latin-ext)
 │   └── images/
-│       └── brand/                 # Cream + maroon sunburst emblems extracted from the reference
+│       └── brand/              # Cream + maroon sunburst emblems
+│
 ├── src/
 │   ├── animations/
-│   │   └── gsapAnimations.js      # ScrollTrigger registration + reusable choreography
+│   │   └── gsapAnimations.js
+│   │
 │   ├── components/
-│   │   ├── about/                 # About page sections
-│   │   ├── collections/           # Hero, category filter, product grid/card, catalogue
-│   │   ├── home/                  # Home sections + closing signature band
-│   │   ├── layout/                # Header, MobileDrawer, Footer
-│   │   └── ui/                    # Media, BackgroundMedia, ButtonLink, Icon
+│   │   ├── about/
+│   │   ├── collections/
+│   │   ├── home/
+│   │   ├── layout/
+│   │   └── ui/
+│   │
 │   ├── data/
-│   │   ├── images.js              # ⬅ ALL image slots live here
-│   │   ├── products.js            # ⬅ Catalogue data + categories
-│   │   ├── privacyPolicy.js       # Policy copy
-│   │   └── site.js                # Brand constants, navigation, contact email
+│   │   ├── images.js
+│   │   ├── products.js
+│   │   ├── privacyPolicy.js
+│   │   └── site.js
+│   │
 │   ├── hooks/
-│   │   └── useGsapScope.js        # gsap.context + matchMedia + cleanup
+│   │   └── useGsapScope.js
+│   │
 │   ├── pages/
 │   │   ├── Home.jsx
 │   │   ├── Collections.jsx
 │   │   ├── About.jsx
 │   │   ├── PrivacyPolicy.jsx
 │   │   └── NotFound.jsx
+│   │
 │   ├── utils/
 │   │   ├── cx.js
-│   │   └── scroll.js              # Route scroll handling, smooth/hash scrolling
+│   │   └── scroll.js
+│   │
 │   ├── App.jsx
 │   ├── main.jsx
 │   └── index.css
+│
 ├── index.html
-├── tailwind.config.js             # Design tokens from the reference
+├── tailwind.config.js
 ├── postcss.config.js
 ├── vite.config.js
 └── package.json
@@ -82,127 +125,307 @@ shafaq/
 
 ---
 
-## Adding images
+## 4. Adding Images
 
-Every photograph is configured in **`src/data/images.js`**, grouped by page and section. Each slot has this shape:
+All photographs are configured in:
+
+`src/data/images.js`
+
+Images are grouped by page and section.
+
+### Image slot structure
 
 ```js
 {
-  src: '',            // hosted URL (https://…) or local path ('/images/…'); '' = not published yet
-  alt: '…',           // accessible description
-  note: '…',          // production note: what the photo is, where it is used, recommended crop
-  position: '…',      // optional CSS object-position for art direction (e.g. 'center 20%')
+  src: '', // Hosted URL or local path
+  alt: 'Accessible image description',
+  note: 'Production note describing the image',
+  position: 'center 20%' // Optional CSS object-position
 }
 ```
 
-To publish an image, paste the URL into its `src` field — for example:
+### Adding an image
+
+Paste the image URL into its corresponding `src` field:
 
 ```js
-// src/data/images.js
 home: {
   hero: {
     background: {
       src: 'https://cdn.example.com/shafaq/hero-jacket.jpg',
-      alt: 'Model wearing the black hooded denim jacket against a pale wall',
-      note: 'Home hero — full-bleed background (design asset image_4). Recommended 2000×1400.',
+      alt: 'Model wearing a denim jacket',
+      note: 'Home hero — full-bleed background.',
       position: 'center 20%',
     },
   },
-  // …
 }
 ```
 
-Local images work the same way: put the file under `public/images/…` and use `src: '/images/your-file.jpg'`.
+Alternatively, use local images:
 
-### What happens while `src` is empty
+1. Place the image inside `public/images/`.
+2. Reference it using:
 
-- **No broken-image icons, ever.** `Media` renders a warm archival placeholder inside the same frame (emblem watermark + small label); `BackgroundMedia` renders a dark brown gradient with a faint sunburst and then the same overlay as the design.
-- **No layout shift.** Every frame has a fixed aspect ratio or height, so the composition is identical before and after the photograph is added.
-- Background images keep their dark overlays, crop position and parallax once a `src` is supplied.
+```js
+src: '/images/your-file.jpg'
+```
 
-### Reference asset map
+### Empty image handling
 
-The five images attached with the brief map to the five graphics referenced in `code.html`:
+When `src` is empty:
 
-| Design file | Subject                                    | Image keys in `src/data/images.js`                                                                                   |
-| ----------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
-| `image_1`   | Patterned tie on pale wood                 | `home.featured.ties`, `products.ties.sunburstAmulet` (+ any tie product slot)                                         |
-| `image_2`   | Jacket + pants flat-lay on stone           | `home.featured.denimSet`, `about.materials`, `collections.closing.background`, `products.jackets.nocturneHooded`      |
-| `image_3`   | Denim pants photographed from behind       | `home.featured.pants`, `about.studio`, `products.pants.wideLegArchive`                                               |
-| `image_4`   | Model wearing the hooded denim jacket      | `home.hero.background`, `about.portrait`                                                                             |
-| `image_5`   | Sewing machine stitching the sunburst mark | `home.craftsmanship.background`, `collections.hero.background`, `about.hero.background`, `about.atelierDetail`, `about.closing.background` |
+- **No broken images:** `Media` displays an archival placeholder with an emblem watermark.
+- **No layout shift:** Frames retain fixed aspect ratios and heights.
+- **Background placeholders:** `BackgroundMedia` displays a dark brown gradient with a subtle sunburst.
+- **Image effects:** Overlays, crop positions, and parallax remain active once images are supplied.
 
-The two sunburst emblems (`cream` for the header, `maroon` for the closing band) were embedded as base64 in `code.html` and are extracted to `public/images/brand/`. The favicon/apple-touch-icon are derived from the cream emblem.
+### Reference asset mapping
 
-Each product has its own image slot under `images.products.<category>.<name>` so every item can have unique photography later.
+| Design asset | Subject | Image keys |
+|---|---|---|
+| `image_1` | Patterned tie on pale wood | `home.featured.ties`, `products.ties.sunburstAmulet` |
+| `image_2` | Jacket and pants flat-lay on stone | `home.featured.denimSet`, `about.materials`, `collections.closing.background`, `products.jackets.nocturneHooded` |
+| `image_3` | Denim pants photographed from behind | `home.featured.pants`, `about.studio`, `products.pants.wideLegArchive` |
+| `image_4` | Model wearing hooded denim jacket | `home.hero.background`, `about.portrait` |
+| `image_5` | Sewing machine stitching the sunburst mark | `home.craftsmanship.background`, `collections.hero.background`, `about.hero.background`, `about.atelierDetail`, `about.closing.background` |
+
+The cream and maroon sunburst emblems are extracted from `code.html` and stored in:
+
+`public/images/brand/`
+
+The favicon and Apple touch icon are derived from the cream emblem.
+
+Each product also has its own image slot under `images.products` to support unique photography.
 
 ---
 
-## Adding products
+## 5. Adding Products
 
-Product data lives in **`src/data/products.js`**:
+Product information is stored in:
+
+`src/data/products.js`
+
+### Product structure
 
 ```js
 {
   id: 'new-tie',
   name: 'New Tie',
-  category: 'ties',              // 'ties' | 'jackets' | 'pants'
+  category: 'ties',
   archiveNo: 'T-019',
   material: 'Printed silk twill',
   description: 'A short editorial line for the card.',
-  image: images.products.ties.newTie, // add the matching slot in images.js
+  image: images.products.ties.newTie,
 }
 ```
 
-Counts in the hero, the category tabs, the group headings and the "All" index are all derived automatically. Cards stay in the responsive grid (2 columns on phones, 3 on tablets, 4 on laptops/desktops), so the ties gallery scales to any number of products without oversized cards or gaps.
+Available categories:
 
-Category filtering is reflected in the URL hash (`/collections#ties`), so Home's featured cards deep-link straight to the right filter.
+- `ties`
+- `jackets`
+- `pants`
 
----
+To add a product:
 
-## GSAP animations
+1. Add its image slot to `src/data/images.js`.
+2. Import or reference the image in `products.js`.
+3. Add the product object to the catalogue.
 
-- `ScrollTrigger` is registered once in `src/animations/gsapAnimations.js`.
-- `useGsapScope` runs setup inside `gsap.context(...)` wrapped with `gsap.matchMedia('(prefers-reduced-motion: no-preference)')` and reverts both on unmount or dependency change — no duplicate triggers or leaks across route changes and filter switches.
-- Choreography:
-  - `heroEntrance` — staggered hero eyebrow, title, copy and buttons.
-  - `revealOnScroll` — restrained fade/rise for headings and copy.
-  - `imageReveals` — subtle scale/fade inside fixed frames (no layout shift).
-  - `staggerCards` — `ScrollTrigger.batch` for catalogue cards.
-  - `parallaxBands` — slow drift on full-bleed background layers.
-  - `drawRules` — optional divider draw (available in `pageChoreography`).
-- Hover zooms and transitions are CSS (`transform`/`opacity` only). `.media-zoom` transitions are disabled under reduced motion.
-- With `prefers-reduced-motion: reduce`, no tweens or ScrollTriggers are created; all content renders fully visible and scrolling is instant.
+Product counts are automatically derived for the hero, category tabs, group headings, and All index.
 
----
+### Responsive catalogue
 
-## Typography & fonts
+| Screen | Columns |
+|---|---:|
+| Phones | 2 |
+| Tablets | 3 |
+| Laptops / Desktops | 4 |
 
-- Maname (Mooniak) is the single family for display, headline, title, body and labels, matching the reference tokens (e.g. `display-lg` 61/67, `body-lg` 18/29, `label-sm` 12/17).
-- Self-hosted subsets are in `public/fonts/`; `@font-face` rules are at the top of `src/index.css`. To use different supplied font files, drop them into `public/fonts/` and update those two `src` URLs.
-- `index.html` also links Google Fonts as a fallback. Arabic glyphs (شفق) fall back to the system Arabic font as Maname has no Arabic coverage.
+Category filtering is reflected in the URL hash, allowing Home's featured cards to link directly to the corresponding collection.
 
 ---
 
-## Design tokens
+## 6. GSAP Animations
 
-`tailwind.config.js` carries the reference palette and scale: `earthy-brown #412D15`, `obsidian-black #000000`, `surface #0F0D0B`, `paper-cream #F7EFEB`, `secondary #A98C6D`, `surface-container-low #1E1B19`, etc., plus the gutter/section spacing and transition timings used in the HTML.
+GSAP and ScrollTrigger power the website's animation system.
+
+### Architecture
+
+- `src/animations/gsapAnimations.js`: ScrollTrigger registration and reusable animation choreography.
+- `src/hooks/useGsapScope.js`: Animation lifecycle management using `gsap.context()` and `gsap.matchMedia()`.
+
+### Available animations
+
+| Animation | Purpose |
+|---|---|
+| `heroEntrance` | Staggered hero eyebrow, title, copy, and buttons. |
+| `revealOnScroll` | Restrained fade and rise effects. |
+| `imageReveals` | Subtle image scale and fade animations. |
+| `staggerCards` | ScrollTrigger batch animations for catalogue cards. |
+| `parallaxBands` | Slow movement on full-bleed backgrounds. |
+| `drawRules` | Optional animated divider drawing. |
+
+### Performance & accessibility
+
+- ScrollTrigger is registered once.
+- `gsap.context()` scopes animations and cleans them up.
+- `gsap.matchMedia()` handles responsive animation preferences.
+- Route changes and filter switches do not create duplicate triggers.
+- Hover effects use CSS transforms and opacity.
+- Reduced-motion preferences disable tweens and ScrollTriggers.
+- All content remains visible when animations are disabled.
 
 ---
 
-## Accessibility & behaviour
+## 7. Typography & Fonts
 
-- Semantic landmarks, one `h1` per page, labelled sections, visible `focus-visible` rings on every interactive element, 44px minimum tap targets.
-- Mobile navigation is a native `<dialog>` drawer: focus trapping, Escape to close, backdrop click to close, closes on route change, and locks page scroll while open.
-- Route changes jump to the top (or the hash target); in-page anchors glide smoothly. `prefers-reduced-motion` is respected throughout.
-- Category filter buttons expose `aria-pressed`; the catalogue is announced as a list.
+**Maname (Mooniak)** is the primary typeface across the website.
+
+It is used for:
+
+- Display typography
+- Headlines and titles
+- Body text
+- Labels
+
+Reference typography tokens include:
+
+| Token | Size / Line height |
+|---|---|
+| Display LG | 61 / 67 |
+| Body LG | 18 / 29 |
+| Label SM | 12 / 17 |
+
+### Font configuration
+
+Self-hosted font subsets are stored in:
+
+`public/fonts/`
+
+The `@font-face` declarations are located at the top of:
+
+`src/index.css`
+
+To replace the fonts:
+
+1. Add the new font files to `public/fonts/`.
+2. Update the corresponding URLs in `src/index.css`.
+
+`index.html` also includes Google Fonts as a fallback.
+
+Arabic glyphs (`شفق`) use the system Arabic font because Maname does not include Arabic character coverage.
 
 ---
 
-## Notes
+## 8. Design Tokens
 
-- `src/data/site.js` holds a placeholder contact email (`hello@shafaq.studio`). Replace it with the real address before launch — it appears in the Privacy Policy.
-- The Privacy Policy is written to match what this site actually does (no accounts, carts or ad tracking; Google Fonts and hosting/CDN processing disclosed). Review it for your jurisdiction before publishing.
-- For deployment under a sub-path, set `base` in `vite.config.js` and adjust the absolute `/images/…`, `/fonts/…` paths accordingly.
-#   A L - s h a f q - o p  
- 
+The design system is configured in:
+
+`tailwind.config.js`
+
+### Main colour palette
+
+| Token | Hex |
+|---|---|
+| Earthy Brown | `#412D15` |
+| Obsidian Black | `#000000` |
+| Surface | `#0F0D0B` |
+| Paper Cream | `#F7EFEB` |
+| Secondary | `#A98C6D` |
+| Surface Container Low | `#1E1B19` |
+
+The configuration also contains:
+
+- Typography scale
+- Gutters and section spacing
+- Border radii
+- Transition timings
+
+---
+
+## 9. Accessibility & Behaviour
+
+### Navigation
+
+- Semantic HTML landmarks.
+- One `h1` per page.
+- Clearly labelled sections.
+- Visible `focus-visible` rings.
+- Minimum 44px interactive tap targets.
+
+### Mobile navigation
+
+The native mobile drawer supports:
+
+- Focus trapping.
+- Escape-to-close.
+- Backdrop click-to-close.
+- Automatic closing on route changes.
+- Page scroll locking while open.
+
+### Scrolling & interactions
+
+- Route changes scroll to the top or the selected hash target.
+- In-page anchors use smooth scrolling.
+- `prefers-reduced-motion` is respected throughout.
+- Category filter buttons expose `aria-pressed`.
+- Catalogue items are announced as a list.
+
+---
+
+## 10. Deployment & Configuration
+
+### Contact email
+
+The placeholder contact email is configured in:
+
+`src/data/site.js`
+
+Current placeholder:
+
+`hello@shafaq.studio`
+
+Replace it with the actual contact address before launch. It is also referenced in the Privacy Policy.
+
+### Privacy Policy
+
+The policy reflects the website's actual functionality:
+
+- No user accounts.
+- No shopping cart or checkout.
+- No payment processing.
+- No advertising tracking.
+- Google Fonts and hosting/CDN processing are disclosed.
+
+Review the policy for your jurisdiction before publishing.
+
+### Deployment under a sub-path
+
+If deploying under a sub-path:
+
+1. Update `base` in `vite.config.js`.
+2. Adjust absolute `/images/...` paths.
+3. Adjust absolute `/fonts/...` paths.
+
+---
+
+## 11. Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| React | UI components and page architecture |
+| Vite | Development server and build tooling |
+| Tailwind CSS | Styling and responsive layouts |
+| GSAP | Animation choreography |
+| ScrollTrigger | Scroll-based animations |
+| JavaScript / JSX | Application development |
+
+---
+
+## Project Identity
+
+**SHAFAQ — شفق**
+
+*Before the Lights Fade.*
+
+An editorial exploration of vintage-inspired fashion, denim craftsmanship, and timeless design.
