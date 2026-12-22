@@ -35,7 +35,7 @@ export const images = {
   home: {
     hero: {
       background: {
-        src: '',
+        src: 'https://res.cloudinary.com/dkkx2wuf0/image/upload/v1797974326/alshafaq.co_14050929_104706367_sid94k.jpg',
         alt: 'Model wearing the black hooded denim jacket against a pale wall',
         note: 'Home hero — full-bleed background (design asset image_4). Recommended 2000×1400, focus point slightly above centre.',
         position: 'center 20%',
@@ -43,25 +43,25 @@ export const images = {
     },
     featured: {
       ties: {
-        src: '',
+        src: 'https://res.cloudinary.com/dkkx2wuf0/image/upload/v1791570063/Screenshot_2026-09-09-16-06-26-347_com.miui.videoplayer_sdgelm.jpg',
         alt: 'Vintage-inspired illustrated patterned necktie resting on raw wood',
         note: 'Home featured collection 01 — neckties (design asset image_1). Portrait 4:5.',
       },
       denimSet: {
-        src: '',
+        src: 'https://res.cloudinary.com/dkkx2wuf0/image/upload/v1797974326/alshafaq.co_14050929_104706367_sid94k.jpg',
         alt: 'Black denim jacket and matching pants flat-laid on textured stone',
         note: 'Home featured collection 02 — denim jackets (design asset image_2). Portrait 3:4, crop to top.',
         position: 'top',
       },
       pants: {
-        src: '',
+        src: 'https://res.cloudinary.com/dkkx2wuf0/image/upload/v1797974328/alshafaq.co_14050929_104658676_cxgizp.jpg',
         alt: 'Black denim pants photographed from the rear showing contrast stitching',
         note: 'Home featured collection 03 — denim pants (design asset image_3). Portrait 3:4.',
       },
     },
     craftsmanship: {
       background: {
-        src: '',
+        src: 'https://res.cloudinary.com/dkkx2wuf0/image/upload/v1791570067/Gemini_Generated_Image_yx6n8zyx6n8zyx6n_zxjiub.jpg',
         alt: 'Sewing machine stitching the SHAFAQ sunburst emblem onto patterned silk',
         note: 'Home craftsmanship band — full-bleed background (design asset image_5). Recommended 2000×1300.',
         position: 'center',
@@ -75,7 +75,7 @@ export const images = {
   collections: {
     hero: {
       background: {
-        src: '',
+        src: 'https://res.cloudinary.com/dkkx2wuf0/image/upload/v1797974326/alshafaq.co_14050929_104706367_sid94k.jpg',
         alt: 'Detail of the SHAFAQ sunburst emblem being embroidered',
         note: 'Collections hero — full-bleed background. Recommended 2000×1200.',
         position: 'center 30%',
@@ -83,7 +83,7 @@ export const images = {
     },
     closing: {
       background: {
-        src: '',
+        src: 'https://res.cloudinary.com/dkkx2wuf0/image/upload/v1791570067/Gemini_Generated_Image_yx6n8zyx6n8zyx6n_zxjiub.jpg',
         alt: 'Black denim jacket and pants flat-laid on textured stone',
         note: 'Collections closing band — full-bleed background. Recommended 2000×1200.',
         position: 'center',
@@ -94,37 +94,37 @@ export const images = {
   about: {
     hero: {
       background: {
-        src: '',
+        src: 'https://res.cloudinary.com/dkkx2wuf0/image/upload/v1797974326/alshafaq.co_14050929_104706367_sid94k.jpg',
         alt: 'The atelier sewing table with a patterned necktie under the needle',
         note: 'About hero — full-bleed background (design asset image_5). Recommended 2000×1300.',
         position: 'center 35%',
       },
     },
     portrait: {
-      src: '',
+      src: 'https://res.cloudinary.com/dkkx2wuf0/image/upload/v1797974326/alshafaq.co_14050929_104706367_sid94k.jpg',
       alt: 'Model wearing the black hooded denim jacket',
       note: 'About — full-length or three-quarter portrait of the denim collection (design asset image_4). Portrait 3:4.',
       position: 'center top',
     },
     atelierDetail: {
-      src: '',
+      src: 'https://res.cloudinary.com/dkkx2wuf0/image/upload/v1791570063/Screenshot_2026-09-09-16-06-26-347_com.miui.videoplayer_sdgelm.jpg',
       alt: 'Embroidered sunburst emblem on patterned silk in the sewing machine',
       note: 'About — atelier detail, emblem being stitched (design asset image_5). Portrait 3:4.',
     },
     studio: {
-      src: '',
+      src: 'https://res.cloudinary.com/dkkx2wuf0/image/upload/v1797974328/alshafaq.co_14050929_104658676_cxgizp.jpg',
       alt: 'Rear view of the wide-leg denim trousers with contrast stitching',
       note: 'About — studio detail of the trouser construction (design asset image_3). Portrait 3:4.',
     },
     materials: {
-      src: '',
+      src: 'https://res.cloudinary.com/dkkx2wuf0/image/upload/v1797974326/alshafaq.co_14050929_104514938_l9zmpi.jpg',
       alt: 'Black denim jacket and trousers folded together on stone',
       note: 'About — materials still life (design asset image_2). Landscape 4:3.',
       position: 'center',
     },
     closing: {
       background: {
-        src: '',
+        src: 'https://res.cloudinary.com/dkkx2wuf0/image/upload/v1791570067/Gemini_Generated_Image_yx6n8zyx6n8zyx6n_zxjiub.jpg',
         alt: 'Sewing machine stitching the sunburst emblem onto silk',
         note: 'About closing band — full-bleed background (design asset image_5). Recommended 2000×1200.',
         position: 'center 40%',
@@ -139,22 +139,22 @@ export const images = {
   products: {
     ties: {
       sunburstAmulet: {
-        src: '',
+        src: 'https://res.cloudinary.com/dkkx2wuf0/image/upload/v1791747677/IMG_20260909_190914_lpywce.jpg',
         alt: 'Deep maroon patterned necktie with an embroidered sunburst emblem, laid on pale wood',
         note: 'Tie — Sunburst Amulet (design asset image_1). Portrait 4:5.',
       },
       nocturneWeave: {
-        src: '',
+        src: 'https://res.cloudinary.com/dkkx2wuf0/image/upload/v1791747677/IMG_20260909_190959_c7t2fd.jpg',
         alt: 'Violet and teal geometric woven necktie',
         note: 'Tie — Nocturne Weave. Portrait 4:5.',
       },
       duskArchive: {
-        src: '',
+        src: 'https://res.cloudinary.com/dkkx2wuf0/image/upload/v1791747677/IMG_20260909_190940_ipuroe.jpg',
         alt: 'Purple horizon-print silk necktie',
         note: 'Tie — Dusk Archive. Portrait 4:5.',
       },
       longHour: {
-        src: '',
+        src: 'https://res.cloudinary.com/dkkx2wuf0/image/upload/v1791747678/IMG_20260909_191028_cavp4z.jpg',
         alt: 'Indigo striped necktie with hand-rolled edges',
         note: 'Tie — The Long Hour. Portrait 4:5.',
       },
